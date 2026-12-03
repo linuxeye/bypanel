@@ -200,9 +200,12 @@ MYSQL_SERVER=mariadb-12.3
 #PGSQL_SERVER=11-alpine
 #PGSQL_SERVER=12-alpine
 #PGSQL_SERVER=13-alpine
-PGSQL_SERVER=14-alpine
+#PGSQL_SERVER=14-alpine
 #PGSQL_SERVER=15-alpine
 #PGSQL_SERVER=16-alpine
+#PGSQL_SERVER=17-alpine
+PGSQL_SERVER=18-alpine
+#PGSQL_SERVER=18-pgvector
 
 ###
 ### 1.5 Choose Redis Server Image
