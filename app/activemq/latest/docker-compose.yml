@@ -1,10 +1,22 @@
 services:
+  activemq-init:
+    image: apache/activemq:latest
+    user: root
+    volumes:
+      - ${VOLUME_PATH}/activemq:/opt/apache-activemq/data
+    command: chown -R activemq:activemq /opt/apache-activemq/data
+    restart: no
+
   activemq:
-    image: apache/activemq-classic:latest
+    image: apache/activemq:latest
     # Always pull docker image
     #pull_policy: always
     hostname: activemq
     restart: always
+    depends_on:
+      activemq-init:
+        condition: service_completed_successfully
+
     ports:
       # ---- Format: ----
       # [HOST-ADDR : ] HOST-PORT : DOCKER-PORT
