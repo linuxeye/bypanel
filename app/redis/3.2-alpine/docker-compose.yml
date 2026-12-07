@@ -3,22 +3,19 @@ services:
     image: redis:3.2-alpine
     # Always pull docker image
     #pull_policy: always
-    restart: always
     hostname: redis
 
     # Apply custom arguments to redis startup
     command: redis-server ${REDIS_ARGS:- }
 
-    environment:
-      - TZ=${TIMEZONE}
-      - REDIS_ARGS=${REDIS_ARGS:- }
-
+    restart: always
     ports:
       # [local-machine:]local-port:docker-port
       - "${LOCAL_LISTEN_ADDR}${HOST_PORT_REDIS}:6379"
 
-    networks:
-      - net
+    environment:
+      - TZ=${TIMEZONE}
+      - REDIS_ARGS=${REDIS_ARGS:- }
 
     volumes:
       # ---- Format: ----
@@ -26,6 +23,9 @@ services:
 
       # Mount Redis Data directory
       - ${VOLUME_PATH}/redis-3.2:/data:rw${MOUNT_OPTIONS}
+
+    networks:
+      - net
 
 networks:
   net:

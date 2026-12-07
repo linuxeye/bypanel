@@ -3,11 +3,11 @@ services:
     image: fradelg/mysql-cron-backup
     # Always pull docker image
     #pull_policy: always
-    restart: unless-stopped
     hostname: mysql-cron-backup
     depends_on:
       - mysql
 
+    restart: unless-stopped
     environment:
       - TZ=${TIMEZONE}
       - MYSQL_HOST=mysql
@@ -22,11 +22,11 @@ services:
       # As of MySQL 8.0.21 this is needed
       - MYSQLDUMP_OPTS=--no-tablespaces
 
-    networks:
-      - net
-
     volumes:
       - ${VOLUME_PATH}/backups:/backup:rw${MOUNT_OPTIONS}
+
+    networks:
+      - net
 
 networks:
   net:

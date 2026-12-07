@@ -3,8 +3,15 @@ services:
     image: bypanel/nginx:mainline
     # Always pull docker image
     #pull_policy: always
-    restart: always
     hostname: nginx
+
+    restart: always
+    ports:
+      # ---- Format: ----
+      # [HOST-ADDR : ] HOST-PORT : DOCKER-PORT
+      - "${HOST_PORT_WEB}:80"
+      - "${HOST_PORT_WEB_SSL}:443"
+      - "${HOST_PORT_WEB_SSL}:443/udp"
 
     environment:
 
@@ -26,16 +33,6 @@ services:
       - NEW_UID
       - NEW_GID
 
-    ports:
-      # ---- Format: ----
-      # [HOST-ADDR : ] HOST-PORT : DOCKER-PORT
-      - "${HOST_PORT_WEB}:80"
-      - "${HOST_PORT_WEB_SSL}:443"
-      - "${HOST_PORT_WEB_SSL}:443/udp"
-
-    networks:
-      - net
-
     volumes:
       # ---- Format: ----
       # HOST-DIRECTORY : DOCKER-DIRECTORY
@@ -48,6 +45,9 @@ services:
 
       # Mount logs
       - ${VOLUME_PATH}/logs/nginx:/var/log/nginx:rw${MOUNT_OPTIONS}
+
+    networks:
+      - net
 
 networks:
   net:

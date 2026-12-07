@@ -3,8 +3,8 @@ services:
     image: adminer
     # Always pull docker image
     #pull_policy: always
-    restart: always
     hostname: adminer
+    restart: always
     environment:
       - TZ=${TIMEZONE}
       - ADMINER_DEFAULT_SERVER=mysql

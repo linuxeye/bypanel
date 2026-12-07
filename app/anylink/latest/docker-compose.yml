@@ -4,29 +4,29 @@ services:
     # Always pull docker image
     #pull_policy: always
     hostname: anylink
+    command:
+      - --conf=/app/conf/server.toml
     restart: always
     ports:
       - ${HOST_PORT_ANYLINK}:443
       - ${HOST_PORT_ANYLINK}:443/udp
       - ${HOST_PORT_ANYLINK_MANAGEMENT}:8800
 
-    cap_add:
-      - NET_ADMIN
-    devices:
-      - /dev/net/tun
-
     environment:
       - TZ=${TIMEZONE}
       - LINK_LOG_LEVEL="info"
       #- IPTABLES_LEGACY="on"
-    command:
-      - --conf=/app/conf/server.toml
     volumes:
       # ---- Format: ----
       # HOST-DIRECTORY : DOCKER-DIRECTORY
 
       # Mount custom web server config directory
       - ${BASE_PATH}/cfg/anylink:/app/conf:rw${MOUNT_OPTIONS}
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun
+
     networks:
       - net
 

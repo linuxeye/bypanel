@@ -4,12 +4,12 @@ services:
     # Always pull docker image
     #pull_policy: always
     hostname: crproxy
-    environment:
-      - TZ=${TIMEZONE}
     command: |
       --acme-cache-dir=/tmp/acme
       --acme-hosts=*
       --default-registry=docker.io
+    environment:
+      - TZ=${TIMEZONE}
     tmpfs:
       - /tmp/acme
     networks:

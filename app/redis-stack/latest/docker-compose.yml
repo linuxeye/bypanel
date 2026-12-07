@@ -1,10 +1,15 @@
 services:
   redis-stack:
-    image: redis/redis-stack 
+    image: redis/redis-stack
     # Always pull docker image
     #pull_policy: always
+    hostname: redis-stack
+
     restart: always
-    hostname: redis-stack 
+    ports:
+      # [local-machine:]local-port:docker-port
+      - "${LOCAL_LISTEN_ADDR}${HOST_PORT_REDIS}:6379"
+      - "${LOCAL_LISTEN_ADDR}${HOST_PORT_REDISINSIGHT}:8001"
 
     environment:
       - TZ=${TIMEZONE}
@@ -14,20 +19,15 @@ services:
       - REDISTIMESERIES_ARGS=${REDISTIMESERIES_ARGS:- }
       - REDISBLOOM_ARGS=${REDISBLOOM_ARGS:- }
 
-    ports:
-      # [local-machine:]local-port:docker-port
-      - "${LOCAL_LISTEN_ADDR}${HOST_PORT_REDIS}:6379"
-      - "${LOCAL_LISTEN_ADDR}${HOST_PORT_REDISINSIGHT}:8001"
-
-    networks:
-      - net
-
     volumes:
       # ---- Format: ----
       # HOST-DIRECTORY : DOCKER-DIRECTORY
 
       # Mount Redis Data directory
       - ${VOLUME_PATH}/redis-stack-latest:/data:rw${MOUNT_OPTIONS}
+
+    networks:
+      - net
 
 networks:
   net:

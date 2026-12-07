@@ -2,6 +2,11 @@ services:
   nacos:
     image: nacos/nacos-server
     hostname: nacos
+    restart: unless-stopped
+
+    ports:
+      - "${HOST_PORT_NACOS}:8848"
+      - "${HOST_PORT_NACOS_MANAGEMENT}:8080"
     environment:
       - TZ=${TIMEZONE}
       - SPRING_DATASOURCE_PLATFORM=${SPRING_DATASOURCE_PLATFORM}
@@ -18,27 +23,22 @@ services:
       - NACOS_AUTH_TOKEN=${NACOS_AUTH_TOKEN}
       - NACOS_AUTH_IDENTITY_KEY=${NACOS_AUTH_IDENTITY_KEY}
       - NACOS_AUTH_IDENTITY_VALUE=${NACOS_AUTH_IDENTITY_VALUE}
-      
+
       # 服务端配置
       - MODE=${MODE}
       - PREFER_HOST_MODE=${PREFER_HOST_MODE}
       - JVM_XMS=${JVM_XMS}
       - JVM_XMX=${JVM_XMX}
       #- NACOS_PROMETHEUS_METRICS_ENABLE="true"
-    ports:
-      - "${HOST_PORT_NACOS}:8848"
-      - "${HOST_PORT_NACOS_MANAGEMENT}:8080"
-    restart: unless-stopped
-
-    networks:
-      - net
-
     volumes:
       # ---- Format: ----
       # HOST-DIRECTORY : DOCKER-DIRECTORY
 
       # Mount logs
       - ${VOLUME_PATH}/logs/nacos:/home/nacos/logs:rw${MOUNT_OPTIONS}
+
+    networks:
+      - net
 
 networks:
   net:

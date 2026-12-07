@@ -299,7 +299,7 @@ RABBITMQ_SERVER=3.13-management-alpine
 ### https://activemq.apache.org/
 ###
 ACTIVEMQ_SERVER=latest
-#ACTIVEMQ_SERVER=5.18.6
+#ACTIVEMQ_SERVER=5.19.12
 
 ###
 ### 1.13 Choose zookeeper Server Image
@@ -316,7 +316,7 @@ ZK_SERVER=latest
 ### https://nacos.io/
 ###
 NACOS_SERVER=latest
-#NACOS_SERVER=2.5.1
+#NACOS_SERVER=2.5.5
 
 ################################################################################
 ###

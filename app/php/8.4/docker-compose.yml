@@ -3,8 +3,10 @@ services:
     image: bypanel/php-fpm:8.4-prod
     # Always pull docker image
     #pull_policy: always
-    restart: always
     hostname: php84
+    working_dir: /var/www
+
+    restart: always
     environment:
       ##
       ## Debug/Logging
@@ -34,11 +36,6 @@ services:
       - ENABLE_MODULES=${PHP_MODULES_ENABLE}
       - DISABLE_MODULES=${PHP_MODULES_DISABLE}
 
-    networks:
-      - net
-
-    working_dir: /var/www
-
     volumes:
       # ---- Format: ----
       # HOST-DIRECTORY : DOCKER-DIRECTORY
@@ -61,8 +58,10 @@ services:
       - ${BASE_PATH}/cfg/php/php-startup-8.4:/startup.1.d:rw${MOUNT_OPTIONS}
       - ${BASE_PATH}/cfg/php/autostart:/startup.2.d:rw${MOUNT_OPTIONS}
 
+    networks:
+      - net
+
 networks:
   net:
     name: ${COMPOSE_NETWORK_NAME}
     driver: bridge
-    

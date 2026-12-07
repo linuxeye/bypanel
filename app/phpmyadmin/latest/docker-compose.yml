@@ -3,8 +3,8 @@ services:
     image: phpmyadmin
     # Always pull docker image
     #pull_policy: always
-    restart: always
     hostname: phpmyadmin
+    restart: always
     environment:
       - TZ=${TIMEZONE}
       - PMA_ARBITRARY=${PMA_ARBITRARY}

@@ -3,9 +3,9 @@ services:
     image: mongo:3.6
     # Always pull docker image
     #pull_policy: always
-    restart: always
     hostname: mongo
 
+    restart: always
     ports:
       # [local-machine:]local-port:docker-port
       - "${LOCAL_LISTEN_ADDR}${HOST_PORT_MONGO}:27017"
@@ -13,15 +13,15 @@ services:
     environment:
       - TZ=${TIMEZONE}
 
-    networks:
-      - net
-
     volumes:
       # ---- Format: ----
       # HOST-DIRECTORY : DOCKER-DIRECTORY
 
       # Mount MongoDB Data directory
       - ${VOLUME_PATH}/mongo-3.6:/data/db:rw${MOUNT_OPTIONS}
+
+    networks:
+      - net
 
 networks:
   net:

@@ -1,12 +1,7 @@
 services:
   halo:
     image: halohub/halo:2
-    pull_policy: always # 如需每次拉取最新镜像，取消注释
-    restart: always
     hostname: halo
-    environment:
-      - TZ=${TIMEZONE}
-      - JVM_OPTS=${JVM_OPTS}
     command:
       - --spring.r2dbc.url=${R2DBC_URL}
       - --spring.r2dbc.username=${PGSQL_ROOT_USER}
@@ -14,14 +9,19 @@ services:
       - --spring.sql.init.platform=${R2DBC_DB_TYPE}
       # 修复external-url：改为宿主机IP/域名（替换为你的实际地址）
       - --halo.external-url=${HALO_EXTERNAL_URL}
-    ports:
-      - "${HALO_PORT}:8090"
     healthcheck:
-      test: [ "CMD", "curl", "-f", "http://localhost:8090/actuator/health/readiness" ]
+      test: ["CMD", "curl", "-f", "http://localhost:8090/actuator/health/readiness"]
       interval: 30s
       timeout: 5s
       retries: 5
       start_period: 30s
+    restart: always
+    pull_policy: always # 如需每次拉取最新镜像，取消注释
+    ports:
+      - "${HALO_PORT}:8090"
+    environment:
+      - TZ=${TIMEZONE}
+      - JVM_OPTS=${JVM_OPTS}
     volumes:
       - ${VOLUME_PATH}/halo:/root/.halo2:rw${MOUNT_OPTIONS}
     networks:

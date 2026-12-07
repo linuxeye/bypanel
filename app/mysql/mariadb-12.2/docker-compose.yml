@@ -3,19 +3,16 @@ services:
     image: bypanel/mysql:mariadb-12.2
     # Always pull docker image
     #pull_policy: always
-    restart: always
     hostname: mysql
-    environment:
-      - TZ=${TIMEZONE}
-      - MARIADB_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
-      - MARIADB_ALLOW_EMPTY_ROOT_PASSWORD=yes
-
+    restart: always
     ports:
       # [local-machine:]local-port:docker-port
       - "${LOCAL_LISTEN_ADDR}${HOST_PORT_MYSQL}:3306"
 
-    networks:
-      - net
+    environment:
+      - TZ=${TIMEZONE}
+      - MARIADB_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - MARIADB_ALLOW_EMPTY_ROOT_PASSWORD=yes
 
     volumes:
       # ---- Format: ----
@@ -31,6 +28,9 @@ services:
 
       # Mount DB Backup directory
       - ${VOLUME_PATH}/backups:/shared/backups:rw${MOUNT_OPTIONS}
+
+    networks:
+      - net
 
 networks:
   net:
