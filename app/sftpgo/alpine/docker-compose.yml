@@ -2,21 +2,22 @@ services:
   sftpgo-init:
     image: drakkan/sftpgo:alpine
     user: root
-    volumes:
-      - ${VOLUME_PATH}/sftpgo:/var/lib/sftpgo
     command: chown -R sftpgo:sftpgo /var/lib/sftpgo
+    volumes:
+      - ${VOLUME_PATH}/sftpgo:/var/lib/sftpgo:rw${MOUNT_OPTIONS}
     restart: no
+    networks:
+      - net
 
   sftpgo:
     image: drakkan/sftpgo:alpine
     # Always pull docker image
     #pull_policy: always
     hostname: sftpgo
-    restart: always
     depends_on:
       sftpgo-init:
         condition: service_completed_successfully
-
+    restart: always
     ports:
       # ---- Format: ----
       # [HOST-ADDR : ] HOST-PORT : DOCKER-PORT

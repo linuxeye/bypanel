@@ -2,10 +2,12 @@ services:
   activemq-init:
     image: apache/activemq:latest
     user: root
-    volumes:
-      - ${VOLUME_PATH}/activemq:/opt/apache-activemq/data
     command: chown -R activemq:activemq /opt/apache-activemq/data
+    volumes:
+      - ${VOLUME_PATH}/activemq:/opt/apache-activemq/data:rw${MOUNT_OPTIONS}
     restart: no
+    networks:
+      - net
 
   activemq:
     image: apache/activemq:latest

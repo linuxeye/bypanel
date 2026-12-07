@@ -1,14 +1,16 @@
 services:
   activemq-init:
-    image: apache/activemq-classic:5.19.12
+    image: apache/activemq:5.19.12
     user: root
-    volumes:
-      - ${VOLUME_PATH}/activemq:/opt/apache-activemq/data
     command: chown -R activemq:activemq /opt/apache-activemq/data
+    volumes:
+      - ${VOLUME_PATH}/activemq:/opt/apache-activemq/data:rw${MOUNT_OPTIONS}
     restart: no
+    networks:
+      - net
 
   activemq:
-    image: apache/activemq-classic:5.19.12
+    image: apache/activemq:5.19.12
     # Always pull docker image
     #pull_policy: always
     hostname: activemq
